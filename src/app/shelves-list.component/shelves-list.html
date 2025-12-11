@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <h2>Shelves</h2>
+
+  <button class="btn btn-success mb-3" (click)="addShelf()">
+    Add shelf
+  </button>
+
+  <table class="table table-striped" *ngIf="shelves.length > 0">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let shelf of shelves">
+      <td>{{ shelf.id }}</td>
+      <td>{{ shelf.name }}</td>
+      <td>
+        <button class="btn btn-sm btn-info" (click)="viewItems(shelf.id)">See items</button>
+        <button class="btn btn-sm btn-danger" (click)="deleteShelf(shelf.id)">Delete</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="shelves.length === 0" class="alert alert-info">
+    No shelf <a href="/add-shelf" class="alert-link">Add shelf</a>
+  </div>
+</div>

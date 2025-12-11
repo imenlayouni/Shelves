@@ -1,0 +1,48 @@
+<div class="container mt-4">
+  <h2>Edit Item</h2>
+
+  <div class="card p-4">
+    <form>
+      <div class="mb-3">
+        <label class="form-label">Name :</label>
+        <input type="text" class="form-control" [(ngModel)]="item.name" name="name" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Quantity :</label>
+        <input type="number" class="form-control" [(ngModel)]="item.qt" name="qt" min="1" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Category :</label>
+        <input type="text" class="form-control" [(ngModel)]="item.category" name="category" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Expiration date:</label>
+        <input type="date" class="form-control" [ngModel]="item.expDate | date:'yyyy-MM-dd'" 
+               (ngModelChange)="item.expDate = $event" name="expDate" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Shelf :</label>
+        <select class="form-control" [(ngModel)]="item.shelfId" name="shelfId" required>
+          <option *ngFor="let shelf of shelves" [value]="shelf.id">{{ shelf.name }}</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Image (optional):</label>
+        <input type="file" class="form-control" (change)="onFileSelected($event)" accept="image/*">
+        <div *ngIf="item.image" class="mt-2">
+          <img [src]="item.image" alt="preview" style="max-width:120px; max-height:120px; object-fit:cover; border:1px solid #ccc; padding:2px;" />
+        </div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-primary" (click)="saveItem()">Save</button>
+        <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
